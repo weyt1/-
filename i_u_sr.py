@@ -10,8 +10,8 @@ I = np.array([50, 100, 150, 200, 250])
 U_x = np.array([4.3, 7.8, 13.15, 17.1, 21.35])
 
 # Погрешности согласно предоставленным данным
-delta_I = 5  # ±5 мкА для всех измерений
-delta_U = 0.1  # ±0.1 мВ для всех измерений
+delta_I = 17  # ±17 мкА для всех измерений
+delta_U = 0.67  # ±0.67 мВ для всех измерений
 
 # Создаем массивы погрешностей одинаковой длины с данными
 delta_I_array = np.full_like(I, delta_I)
@@ -25,8 +25,8 @@ fig, ax = plt.subplots(figsize=(10, 7))
 
 # МИЛЛИМЕТРОВАЯ БУМАГА - основная сетка с шагом 10 единиц (крупная)
 ax.set_axisbelow(True)
-ax.grid(True, which='major', linestyle='-', alpha=0.3, color='black')
-ax.grid(True, which='minor', linestyle='-', alpha=0.1, color='gray')
+ax.grid(True, which='major', linestyle='-', alpha=0.4, color='black', linewidth=0.5)
+ax.grid(True, which='minor', linestyle='-', alpha=0.2, color='gray', linewidth=0.3)
 
 # Устанавливаем основные и промежуточные деления
 ax.xaxis.set_major_locator(plt.MultipleLocator(50))
@@ -36,8 +36,8 @@ ax.yaxis.set_minor_locator(plt.MultipleLocator(1))
 
 # Точки с погрешностями
 ax.errorbar(I, U_x, xerr=delta_I_array, yerr=delta_U_array,
-           fmt='o', color='red', markersize=6, capsize=4, capthick=1.5,
-           label='Эксперимент', elinewidth=1.5, zorder=5)
+           fmt='o', color='red', markersize=8, capsize=6, capthick=2,
+           label='Эксперимент', elinewidth=2, zorder=5, alpha=0.8)
 
 # Линия аппроксимации
 I_line = np.linspace(40, 260, 50)
